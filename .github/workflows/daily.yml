@@ -7,6 +7,9 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: write  # for the keepalive step
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,3 +20,8 @@ jobs:
         env:
           HARAJ_AUTH: ${{ secrets.HARAJ_AUTH }}
       - run: python haraj_auto_update.py --background
+      # Public repos: GitHub turns off schedules after 60 days with no commits; re-enabling resets that timer
+      - if: always()
+        run: gh workflow enable daily.yml -R ${{ github.repository }}
+        env:
+          GH_TOKEN: ${{ github.token }}
