@@ -1,0 +1,7 @@
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+# login cookies — stored as the HARAJ_AUTH secret, never committed
+haraj_auth.json
+haraj_debug.log
+*.bak
+__pycache__/

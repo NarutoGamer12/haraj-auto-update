@@ -1,0 +1,19 @@
+name: Haraj daily update
+on:
+  schedule:
+    - cron: "0 13 * * *"  # 13:00 UTC = 4:00 PM KSA (GitHub may start it a few minutes late)
+  workflow_dispatch:       # "Run workflow" button for manual runs
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: printf '%s' "$HARAJ_AUTH" > haraj_auth.json
+        env:
+          HARAJ_AUTH: ${{ secrets.HARAJ_AUTH }}
+      - run: python haraj_auto_update.py --background
